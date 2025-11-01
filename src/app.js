@@ -6,12 +6,12 @@ import { ApiError } from "./utils/ApiError.js";
 const app = e();
 
 app.use(cors({
-    origin : process.env.CORS_ORIGIN,
-    credentials : true
+  origin: "https://cargofirst-frontend.vercel.app",
+  credentials: true
 }));
 
-app.use(e.json({limit : "25mb"}))
-app.use(e.urlencoded({extended : true, limit : "25mb"}))
+app.use(e.json({ limit: "25mb" }))
+app.use(e.urlencoded({ extended: true, limit: "25mb" }))
 app.use(cookieParser())
 
 // Import routers
@@ -23,18 +23,18 @@ app.use("/api/jobs", jobRouter);
 
 // Global error handling middleware
 app.use((err, req, res, next) => {
-    if (err instanceof ApiError) {
-        return res.status(err.statusCode).json({
-            success: err.success,
-            message: err.message,
-            errors: err.errors
-        });
-    }
-
-    return res.status(500).json({
-        success: false,
-        message: "Internal Server Error"
+  if (err instanceof ApiError) {
+    return res.status(err.statusCode).json({
+      success: err.success,
+      message: err.message,
+      errors: err.errors
     });
+  }
+
+  return res.status(500).json({
+    success: false,
+    message: "Internal Server Error"
+  });
 });
 
 export default app;

@@ -120,7 +120,7 @@ const loginUser = asyncHandler(async (req, res) => {
 
   const options = {
     httpOnly: true,
-    secure: true,
+    secure: false,
   }
 
   return res
@@ -157,7 +157,7 @@ const logoutUser = asyncHandler(async (req, res) => {
 
   const options = {
     httpOnly: true,
-    secure: true,
+    secure: false,
   }
 
   return res
@@ -199,7 +199,7 @@ const refreshAccessToken = asyncHandler(async (req, res) => {
 
     const options = {
       httpOnly: true,
-      secure: true,
+      secure: false,
     }
 
     const { accessToken } = await generateAccessToken(
@@ -218,7 +218,6 @@ const refreshAccessToken = asyncHandler(async (req, res) => {
         )
       )
   } catch (error) {
-    console.log("JWT VERIFY FAILED: ", error.message)
     throw new ApiError(400, 'Invalid Refresh Token')
   }
 })
